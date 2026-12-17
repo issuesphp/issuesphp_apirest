@@ -1,7 +1,7 @@
 {
-	"name": "issuesphp/issuesphp",
+	"name": "issuesphp/issuesphp_aporest",
 	"type": "project",
-	"description": "The skeleton application for the IssuesPHP framework.",
+	"description": "IssuesPHP Framework API Rest Example.",
 	"license": "MIT",
 	"keywords": [
 		"framework",

@@ -6,5 +6,5 @@ use Issues\Debug\Debug;
 
 Debug::getErrors();
 
-$projectType='web';
+$projectType='api';
 

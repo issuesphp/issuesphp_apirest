@@ -1,14 +1,12 @@
 <p align="center"><a href="https://issuesphpframework.online/" target="_blank"><img src="https://issuesphpframework.online/public/images/issuesphp_framework_php.png" ></a></p>
 
-# IssuesPHP 🚀
+# IssuesPHP API REST 🚀
 
-**A lightweight, fast, and expressive PHP framework designed to build both full-featured web applications and microservices without endless configuration - Made in Venezuela**
+**IssuesPHP Framework API Rest Example - A lightweight, fast, and expressive PHP framework designed to build both full-featured web applications and microservices without endless configuration - Made in Venezuela**
 
 <p align="center">
-<a href="https://github.com/issuesphp/issuesphp/actions"><img src="https://github.com/laravel/framework/actions/workflows/tests.yml/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/issuesphp/issuesphp"><img src="https://img.shields.io/packagist/dt/issuesphp/issuesphp" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/issuesphp/issuesphp_apirest"><img src="https://img.shields.io/packagist/dt/issuesphp/issuesphp_apirest" alt="Total Downloads"></a>
 <a href="https://packagist.org/packages/issuesphp/issuesphp"><img src="https://img.shields.io/packagist/v/issuesphp/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/issuesphp/issuesphp"><img src="https://img.shields.io/packagist/l/issuesphp/framework" alt="License"></a>
 </p>
 
 ---
@@ -24,13 +22,28 @@
 
 ---
 
+## Setup
+
+- PHP 8.3 >=
+- PostgreSQL (Or MySQL)
+- [Composer](https://getcomposer.org/)
+- [IssuesPHP](https://github.com/issuesphp/issuesphp)
+
+## Examples
+
+- [YOUTUBE TUTORIAL](https://www.youtube.com/watch?v=CIk4tkEwZN0)
+- [API REST](https://github.com/issuesphp/issuesphp_apirest)
+- [SERVICES](https://github.com/issuesphp/issuesphp_gisem)
+
+
 ## 📦 Installation
 
 Create a new project directly via Composer:
 
 ```bash
-composer create-project issuesphp/issuesphp nameapp
+composer create-project issuesphp/issuesphp_crud
 cd nameapp
+composer install
 php issues.php
 ```
 
@@ -119,3 +132,10 @@ Want to improve **IssuesPHP** or report a bug?
 ## 📄 License
 
 Distributed under the [MIT](LICENSE) License. See `LICENSE` for more information.
+
+- Follow the IssuesPHP Framework:
+- YouTube: **[youtube.com/@joncastdev](https://youtube.com/@issuesphp)** — Videos every week
+- Twitch: **[twitch.tv/joncastdev](https://twitch.tv/issuesphpframework)** — Live coding on Mondays, Wednesdays, and Fridays at 9PM UTC
+- LinkedIn: **[linkedin.com/in/joncastdev](https://www.linkedin.com/company/issuesphp)**
+- Instagram: **[instagram.com/joncastdev](https://www.instagram.com/joncastdev)**
+- Tiktok: **[tiktok.com/@joncastdev](https://www.tiktok.com/@issuesphp)**
