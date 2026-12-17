@@ -41,10 +41,12 @@
 Create a new project directly via Composer:
 
 ```bash
-composer create-project issuesphp/issuesphp_crud
+composer create-project issuesphp/issuesphp_aporest
 cd nameapp
 composer install
 php issues.php
+n
+issuesphp:make:auth
 ```
 
 Open `http://localhost/nameapp` in your browser or start testing your endpoints right away.
