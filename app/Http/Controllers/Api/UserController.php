@@ -22,6 +22,18 @@ class UserController extends IpApiController
 
 	}
 
+	public function show($id) 
+	{    
+
+		$user = new User();
+
+		$users = $user->getUsersById($id);
+
+
+		return $this->json($users);  
+
+	}
+
 	public function store($request) 
 	{	
 

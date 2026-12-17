@@ -20,6 +20,17 @@ class User extends MainModel
 
 	}
 
+	public function getUsersById($id)
+	{ 
+
+		// $query = IpModel::chosenOne($this->table,$id);
+
+		$query = IpModel::chosenOrLost($this->table,$id);
+
+		return $query;		
+
+	}
+
 	// public function getAuthTable()
 	// { 		
 

@@ -5,7 +5,7 @@
 **IssuesPHP Framework API Rest Example - A lightweight, fast, and expressive PHP framework designed to build both full-featured web applications and microservices without endless configuration - Made in Venezuela**
 
 <p align="center">
-<a href="https://packagist.org/packages/issuesphp/issuesphp_apirest"><img src="https://img.shields.io/packagist/dt/issuesphp/issuesphp_apirest" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/issuesphp/issuesphp_aporest"><img src="https://img.shields.io/packagist/dt/issuesphp/issuesphp_aporest" alt="Total Downloads"></a>
 <a href="https://packagist.org/packages/issuesphp/issuesphp"><img src="https://img.shields.io/packagist/v/issuesphp/framework" alt="Latest Stable Version"></a>
 </p>
 

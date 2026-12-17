@@ -11,6 +11,8 @@ function routeApiFactory($segment,$param1,$param2,$param3) {
 
 	Route::get('user', 'index', 'users',$segment);
 
+	Route::get('user', 'show', 'show',$segment,$param1);
+
 	// Route::delete('welcome', 'delete', 'delete',$segment,$param1);
 
 
