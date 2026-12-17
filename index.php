@@ -31,7 +31,9 @@ if ($projectType == 'api') {
 
 	if (empty(Request::getGet('controller'))&&empty(Request::getGet('method'))) {	
 
-		Route::initApi();
+		// Route::initApi();
+
+		Route::get('user', 'index', 'users', 'users');
 	}
 
 	routeApiFactory($segment,$param1,$param2,$param3);

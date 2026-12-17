@@ -23,13 +23,30 @@ class User extends MainModel
 	public function getUsersById($id)
 	{ 
 
-		// $query = IpModel::chosenOne($this->table,$id);
+		$query = IpModel::chosenOne($this->table,$id);
 
-		$query = IpModel::chosenOrLost($this->table,$id);
+		// $query = IpModel::chosenOrLost($this->table,$id);
 
 		return $query;		
 
 	}
+
+	public function insert($rowData)
+	{ 
+		
+		$query = IpModel::introduceUser('users',$rowData);
+		return $query;	
+
+	}
+
+	public function deleteUsersById($id)
+	{	
+
+		$query = IpModel::slipk('users',$id);
+
+		return $query;		
+
+	}	
 
 	// public function getAuthTable()
 	// { 		
@@ -41,7 +58,7 @@ class User extends MainModel
 
 	// public function insert($rowData)
 	// { 
-		
+	
 	// 	$query = IpModel::introduceUser('users',$rowData);
 	// 	return $query;	
 
@@ -55,7 +72,7 @@ class User extends MainModel
 	// 	$sql = 'SELECT * FROM users WHERE id=1';
 
 	// 	$result = $conn->query($sql);		
-		
+	
 
 	// 	$row = $result->fetchAll();		
 

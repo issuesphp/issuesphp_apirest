@@ -37,9 +37,16 @@ class UserController extends IpApiController
 	public function store($request) 
 	{	
 
-		$data=array(					
-			'welcome' => $request->welcome													
+		$user = new User();		
+		
+		$dataAdmin = array(
+			"email" => $request->email,
+			"username" => $request->username,
+			"password" => $request->password,
+			"role_id" => $request->role_id          
 		);
+
+		$data = $user->insert($dataAdmin);
 
 		return $this->json($data); 
 
@@ -48,7 +55,9 @@ class UserController extends IpApiController
 
 	public function delete($id) 
 	{ 
-		return $this->json($id); 
+		$user = new User();		
+
+		$user->deleteUsersById($id);
 
 	}
 
