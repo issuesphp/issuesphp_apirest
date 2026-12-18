@@ -9,11 +9,22 @@ use Issues\Http\Http;
 
 function routeApiFactory($segment,$param1,$param2,$param3) {
 
-	// Route::get('user', 'index', 'users',$segment);
+	Route::get('user', 'index', 'users',$segment);
 
-	// Route::get('user', 'show', 'show',$segment,$param1);
+	Route::get('user', 'show', 'show',$segment,$param1);
 
-	// Route::delete('user', 'delete', 'delete',$segment,$param1);
+	if (!empty($param1)&&!empty($param2)) {
+
+		$data = array(		
+			"id" => $param1,
+			"role_id" => $param2	 	 		         
+		);
+
+		Route::get('user', 'roles', 'roles',$segment,$data);
+
+	}
+
+	Route::delete('user', 'delete', 'delete',$segment,$param1);
 
 	if (!empty(Request::getRawInput('role_id'))) {
 

@@ -34,6 +34,20 @@ class UserController extends IpApiController
 
 	}
 
+	public function roles($requestParams) 
+	{    
+
+		$user = new User();
+
+		$users = $user->getUsersByIdRole($requestParams->id,$requestParams->role_id);
+
+
+		return $this->json($users);
+
+		// return $this->json($requestParams);    
+
+	}
+
 	public function store($request) 
 	{	
 
@@ -64,7 +78,9 @@ class UserController extends IpApiController
 	public function update($requestParams) 
 	{		
 
-		return $this->json($requestParams); 
+		$user = new User();		
+
+		$user->updateUsersById($requestParams->role_id,$requestParams->id);
 
 	}
 

@@ -46,6 +46,57 @@ class User extends MainModel
 
 		return $query;		
 
+	}
+
+	public function getUsersByIdRole($id, $role_id)
+	{ 		
+
+
+
+		$conn = Connection::getPDO();
+
+		$sql = "SELECT id, email FROM users WHERE id=:id AND role_id=:role_id ";
+
+		$result = $conn->prepare($sql);
+
+
+		$result->execute([
+			'id' => $id,
+			'role_id'    => $role_id
+		]);		
+
+
+		$row = $result->fetch(\PDO::FETCH_OBJ);
+
+		return $row;
+
+
+	}
+
+	public function updateUsersById($role_id, $id)
+	{ 		
+
+		$conn = Connection::getPDO();
+
+
+		$sql = 'UPDATE users SET role_id = :role_id WHERE id = :id';
+
+		$stmt = $conn->prepare($sql);
+
+		$result = $stmt->execute([
+			'role_id'    => $role_id,			
+			'id'       => $id
+		]);		
+
+		// $sql = 'SELECT * FROM users WHERE id=1';
+
+		// $result = $conn->query($sql);		
+
+
+		// $row = $result->fetchAll();		
+
+		return $result;		
+
 	}	
 
 	// public function getAuthTable()
