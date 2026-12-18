@@ -14,17 +14,17 @@ $param1  = Request::getGet('method');
 $param2  = Request::getGet('segment');
 $param3  = Request::getGet('slug');
 
-if ($projectType == 'web') {	
+// if ($projectType == 'web') {	
 	
 
-	if (empty(Request::getGet('controller'))&&empty(Request::getGet('method'))) {	
+// 	if (empty(Request::getGet('controller'))&&empty(Request::getGet('method'))) {	
 
-		Route::init();
-	}
+// 		Route::init();
+// 	}
 
-	routeFactory($segment,$param1,$param2,$param3);
+// 	routeFactory($segment,$param1,$param2,$param3);
 
-}
+// }
 
 if ($projectType == 'api') {
 	

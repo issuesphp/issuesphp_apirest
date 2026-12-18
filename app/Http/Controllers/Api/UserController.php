@@ -61,6 +61,13 @@ class UserController extends IpApiController
 
 	}
 
+	public function update($requestParams) 
+	{		
+
+		return $this->json($requestParams); 
+
+	}
+
 
 }
 
