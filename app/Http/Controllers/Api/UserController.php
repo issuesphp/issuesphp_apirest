@@ -6,6 +6,10 @@ use Issues\Controller\Request\IpApiController;
 
 use App\Models\User;
 
+use Issues\Request\Request;
+
+use Issues\Http\Http;
+
 
 class UserController extends IpApiController
 {
@@ -34,12 +38,15 @@ class UserController extends IpApiController
 
 	}
 
-	public function roles($requestParams) 
+	public function roles($id,$roleid) 
 	{    
 
 		$user = new User();
 
-		$users = $user->getUsersByIdRole($requestParams->id,$requestParams->role_id);
+		// $id = Request::getPost('id');
+		// $role_id = Request::getPost('role_id')
+
+		$users = $user->getUsersByIdRole($id,$roleid);
 
 
 		return $this->json($users);
@@ -48,21 +55,28 @@ class UserController extends IpApiController
 
 	}
 
-	public function store($request) 
+	public function store() 
 	{	
 
-		$user = new User();		
-		
-		$dataAdmin = array(
-			"email" => $request->email,
-			"username" => $request->username,
-			"password" => $request->password,
-			"role_id" => $request->role_id          
-		);
+		$user = new User();
 
-		$data = $user->insert($dataAdmin);
+		if (!empty(Request::getPost('email'))) {		
 
-		return $this->json($data); 
+			$dataAdmin = array(
+				"email" => Request::getPost('email'),
+				"username" => Request::getPost('username'),
+				"password" => Request::getPost('password'),
+				"role_id" => Request::getPost('role_id')         
+			);
+
+			$data = $user->insert($dataAdmin);
+
+			return $this->json($data); 
+
+		} else {
+
+			Http::conflict('409 Conflict');			
+		}
 
 
 	}

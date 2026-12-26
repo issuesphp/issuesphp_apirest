@@ -1,69 +1,21 @@
 <?php
 
-use Issues\Display\Routes\Route;
+use Issues\Display\Routes\RouteApi;
 
-use Issues\Request\Request;
+// use Issues\Request\Request;
 
-use Issues\Http\Http;
-
-
-function routeApiFactory($segment,$param1,$param2,$param3) {
-
-	Route::get('user', 'index', 'users',$segment);
-
-	Route::get('user', 'show', 'show',$segment,$param1);
-
-	if (!empty($param1)&&!empty($param2)) {
-
-		$data = array(		
-			"id" => $param1,
-			"role_id" => $param2	 	 		         
-		);
-
-		Route::get('user', 'roles', 'roles',$segment,$data);
-
-	}
-
-	Route::delete('user', 'delete', 'delete',$segment,$param1);
-
-	if (!empty(Request::getRawInput('role_id'))) {
-
-		$data = array(
-			"role_id" => Request::getRawInput('role_id'),
-			"id" => $param1	 		         
-		);
-
-		// $data = array(
-		// 	"role_id" => '3',
-		// 	"id" => $param1	 		         
-		// );
-
-		Route::put('user', 'update','update', 'update',$data);
-
-	} else {
-
-		Http::conflict('409 Conflict');			
-	}
+// use Issues\Http\Http;
 
 
+function RouteApiFactory($segment,$param1,$param2,$param3) {
 
-	if (!empty(Request::getPost('email'))) {
+	RouteApi::get('user', 'index', 'users',$segment);
 
-		$data = array(
-			"email" => Request::getPost('email'),
-			"username" => Request::getPost('username'),  
-			"password" => Request::getPost('password'),
-			"role_id" => Request::getPost('role_id')          
-		);
+	RouteApi::get('user', 'show', 'show',$segment,$param1);
 
-		Route::post('user', 'store','store', 'store',$data);	
+	RouteApi::get('user', 'roles', 'roles',$segment,$param1,$param2);
 
-	} else {
-
-		Http::conflict('409 Conflict');			
-	}
-
-
+	RouteApi::post('user', 'store','store', 'store');	
 
 
 }
