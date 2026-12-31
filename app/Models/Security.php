@@ -19,6 +19,14 @@ class Security extends MainModel
 
 	}
 
+	public function checkUserToken($email, $token)
+	{ 		
+
+		$query = IpModel::getUserTokenlogin($this->table,$email, $token);
+		return $query;	
+
+	}	
+
 	public function getAuthTable()
 	{ 		
 
@@ -26,6 +34,26 @@ class Security extends MainModel
 		return $query;	
 
 	}
+
+	public function updateAuthTable($email, $token_hash , $expire_in)
+	{ 		
+
+		$conn = Connection::getPDO();
+
+
+		$sql = 'UPDATE users SET token_hash = :token_hash, expire_in = :expire_in   WHERE email = :email';
+
+		$stmt = $conn->prepare($sql);
+
+		$result = $stmt->execute([
+			'email'    => $email,	
+			'token_hash'    => $token_hash,			
+			'expire_in'       => $expire_in
+		]);				
+
+		return $result;		
+
+	}	
 
 	public function insert($rowData)
 	{ 
@@ -45,7 +73,7 @@ class Security extends MainModel
 		$result = $conn->query($sql);		
 		
 
-		$row = $result->fetchAll();		
+		$row = $result->fetchAll(PDO::FETCH_ASSOC);		
 
 		return $row;		
 

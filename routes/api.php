@@ -15,7 +15,11 @@ function RouteApiFactory($segment,$param1,$param2,$param3) {
 
 	RouteApi::get('user', 'roles', 'roles',$segment,$param1,$param2);
 
-	RouteApi::post('user', 'store','store', 'store');	
+	RouteApi::post('user', 'store','store', $segment);
+
+	RouteApi::delete('user', 'delete', 'delete',$segment,$param1);
+
+	RouteApi::put('user', 'update','update', $segment);	
 
 
 }

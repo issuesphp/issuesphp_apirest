@@ -14,6 +14,12 @@ use Issues\Http\Http;
 class UserController extends IpApiController
 {
 
+	public function __construct() 
+	{
+
+		Http::validBearerToken();	
+	}	
+
 	public function index() 
 	{    
 
@@ -47,6 +53,8 @@ class UserController extends IpApiController
 		// $role_id = Request::getPost('role_id')
 
 		$users = $user->getUsersByIdRole($id,$roleid);
+
+		Http::ok();	
 
 
 		return $this->json($users);
@@ -89,12 +97,42 @@ class UserController extends IpApiController
 
 	}
 
-	public function update($requestParams) 
+	// public function update($requestParams) 
+	// {		
+
+	// 	$user = new User();		
+
+	// 	$user->updateUsersById($requestParams->role_id,$requestParams->id);
+
+	// }
+
+	public function update($id) 
 	{		
 
 		$user = new User();		
 
-		$user->updateUsersById($requestParams->role_id,$requestParams->id);
+		// $user->updateUsersById($requestParams->role_id,$requestParams->id);
+
+		print_r($id);
+
+		print_r(Request::getRawInput('role_id'));
+
+		exit;
+
+		if (!empty(Request::getRawInput('role_id'))) {
+
+			$data = array(
+				"role_id" => Request::getRawInput('role_id')						         
+			);			
+
+			$user->updateUsersById($data,$id);
+
+
+		} else {
+
+			Http::conflict('409 Conflict');			
+		}
+
 
 	}
 

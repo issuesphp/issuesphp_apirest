@@ -1,5 +1,3 @@
-[![IssuesPHP Tutorial](https://youtube.com)](CIk4tkEwZN0)
-
 # IssuesPHP API REST 🚀
 
 **IssuesPHP Framework API Rest Example - A lightweight, fast, and expressive PHP framework designed to build both full-featured web applications and microservices without endless configuration - Made in Venezuela**
@@ -10,6 +8,10 @@
 </p>
 
 ---
+
+## Sponsors
+
+* [Paypal](https://www.paypal.com/paypalme/programadorjonathan) - Thank you very much for your contribution.
 
 ## ✨ Why IssuesPHP?
 
